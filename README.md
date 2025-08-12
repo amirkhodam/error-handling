@@ -15,9 +15,9 @@ A robust error handling system with i18n support for frontend applications. This
 ## Installation
 
 ```bash
-npm install @your-org/error-handler
+npm install @amirkhodam/error-handler
 # or
-yarn add @your-org/error-handler
+yarn add @amirkhodam/error-handler
 ```
 
 ## Quick Start
@@ -25,7 +25,7 @@ yarn add @your-org/error-handler
 ### Basic Usage
 
 ```typescript
-import { errorHandler } from '@your-org/error-handler'
+import { errorHandler } from '@amirkhodam/error-handler'
 
 // Handle an error with toast notification
 errorHandler.handleError(error, {
@@ -49,7 +49,7 @@ errorHandler.handleError(error, {
 ### Vue.js Usage
 
 ```typescript
-import { useErrorHandler } from '@your-org/error-handler/vue'
+import { useErrorHandler } from '@amirkhodam/error-handler/vue'
 
 export default {
   setup() {
@@ -125,7 +125,7 @@ const translatedError = errorHandler.handleError(error, {
 The package provides a Vue composition API hook with convenient methods:
 
 ```typescript
-import { useErrorHandler } from '@your-org/error-handler/vue'
+import { useErrorHandler } from '@amirkhodam/error-handler/vue'
 
 const {
   handleError,           // General error handler
@@ -161,7 +161,7 @@ handleValidationError(error, {
 The package includes built-in error translation capabilities:
 
 ```typescript
-import { translator } from '@your-org/error-handler'
+import { translator } from '@amirkhodam/error-handler'
 
 const translatedError = translator.translateError(error, {
   prefix: 'api',
@@ -174,7 +174,7 @@ const translatedError = translator.translateError(error, {
 The package includes a simple event bus for toast notifications:
 
 ```typescript
-import { useEventBus } from '@your-org/error-handler'
+import { useEventBus } from '@amirkhodam/error-handler'
 
 const eventBus = useEventBus()
 
@@ -194,7 +194,7 @@ import type {
   ErrorHandlingOptions, 
   IErrorTranslate, 
   ErrorHandlingStrategy 
-} from '@your-org/error-handler'
+} from '@amirkhodam/error-handler'
 
 const options: ErrorHandlingOptions = {
   strategy: 'toast',
@@ -210,7 +210,7 @@ const options: ErrorHandlingOptions = {
 You can provide your own event bus implementation:
 
 ```typescript
-import { EventBus } from '@your-org/error-handler'
+import { EventBus } from '@amirkhodam/error-handler'
 
 // Create custom event bus
 const customEventBus = new EventBus()
@@ -224,7 +224,7 @@ customEventBus.emit('toast.add', toastData)
 Extend the translation service for your needs:
 
 ```typescript
-import { ErrorTranslator } from '@your-org/error-handler'
+import { ErrorTranslator } from '@amirkhodam/error-handler'
 
 class CustomTranslator extends ErrorTranslator {
   translateError(error: any, options: ErrorHandlingOptions): IErrorTranslate {
