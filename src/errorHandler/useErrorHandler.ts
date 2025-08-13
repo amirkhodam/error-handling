@@ -1,4 +1,5 @@
 import { errorHandler, type ErrorHandlingOptions } from './ErrorHandlingService'
+import type { IErrorHandlingStrategy } from './error-handling.interface'
 
 export function useErrorHandler() {
   const handleError = (error: any, options: ErrorHandlingOptions) => {
@@ -44,12 +45,42 @@ export function useErrorHandler() {
     })
   }
 
+  // Custom strategy helpers
+  const handleCustomError = (error: any, callback: (error: any, options: ErrorHandlingOptions) => any, options: Partial<ErrorHandlingOptions> = {}) => {
+    return handleError(error, {
+      strategy: 'custom',
+      customCallback: callback,
+      ...options
+    })
+  }
+
+  const addStrategy = (strategy: IErrorHandlingStrategy) => {
+    errorHandler.addStrategy(strategy)
+  }
+
+  const removeStrategy = (strategyName: string) => {
+    return errorHandler.removeStrategy(strategyName)
+  }
+
+  const getStrategy = (strategyName: string) => {
+    return errorHandler.getStrategy(strategyName)
+  }
+
+  const getAvailableStrategies = () => {
+    return errorHandler.getAvailableStrategies()
+  }
+
   return {
     handleError,
     handleApiError,
     handleValidationError,
     handleSilentError,
     handleDebugError,
-    handleTranslateError
+    handleTranslateError,
+    handleCustomError,
+    addStrategy,
+    removeStrategy,
+    getStrategy,
+    getAvailableStrategies
   }
 }

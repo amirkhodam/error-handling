@@ -10,3 +10,8 @@ export interface IErrorResponse {
   statusCode: number
   error: string
 }
+
+export interface IErrorHandlingStrategy {
+  name: string
+  execute(error: any, options: any): any
+}
